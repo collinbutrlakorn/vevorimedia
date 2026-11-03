@@ -239,6 +239,9 @@ p{ margin:0 0 1em; max-width:62ch; }
 .tile:hover .tile__play svg,.tile:focus-visible .tile__play svg{ fill:var(--screen); }
 .tile__time{ position:absolute; right:.85rem; bottom:.9rem; font-family:var(--mono); font-size:.75rem; color:rgba(244,245,242,.75); }
 .grid--vertical{ grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),17rem)); }
+.work__row{ margin-top:3rem; display:flex; flex-wrap:wrap; gap:clamp(1.25rem,3vw,2.5rem); align-items:flex-start; }
+.work__row .tile--wide{ flex:1 1 22rem; max-width:36rem; }
+.work__row .tile--vertical{ flex:0 0 min(100%,15rem); width:15rem; max-width:100%; }
 .tile--vertical .tile__shot{ aspect-ratio:9/16; }
 .tile h3{ margin:.9rem 0 .25rem; }
 .tile__meta{ font-family:var(--mono); font-size:.76rem; color:rgba(244,245,242,.55); margin:0; }
@@ -430,7 +433,15 @@ footer{
       <h2>Work</h2>
     </div>
 
-    <div class="grid grid--vertical">
+    <div class="work__row">
+      <button class="tile tile--wide" data-video="assets/work/golden-touch-1k.mp4" data-title="Golden Touch: 1K followers">
+        <span class="tile__shot" style="background-image:url('assets/work/golden-touch-1k-poster.jpg')">
+          <span class="tile__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span>
+          <span class="tile__time">1:14</span>
+        </span>
+        <h3>Golden Touch</h3>
+        <p class="tile__meta">Brand promotion &middot; Milestone celebration &middot; 2026</p>
+      </button>
       <button class="tile tile--vertical" data-video="assets/work/elijah-cuts.mp4" data-vertical="1" data-title="Elijah Cuts">
         <span class="tile__shot" style="background-image:url('assets/work/elijah-cuts-poster.jpg')">
           <span class="tile__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span>
