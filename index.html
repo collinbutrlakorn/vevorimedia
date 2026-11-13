@@ -59,9 +59,8 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 
 <style>
 /* ---------- tokens ---------- */
@@ -72,7 +71,7 @@
   --screen:     #0a0c0b;
   --ink:        #15181a;
   --ink-soft:   #4d5453;
-  --ink-faint:  #7d8483;
+  --ink-faint:  #4d5453;
   /* Brand colors sampled straight out of the logo. They appear in the mark and
      in the scroll timeline and nowhere else — that restraint is what stops a
      six-color rainbow from taking over the page. */
@@ -242,6 +241,8 @@ p{ margin:0 0 1em; max-width:62ch; }
 .work__row{ margin-top:3rem; display:flex; flex-wrap:wrap; gap:clamp(1.25rem,3vw,2.5rem); align-items:flex-start; }
 .work__row .tile--wide{ flex:1 1 22rem; max-width:36rem; }
 .work__row .tile--vertical{ flex:0 0 min(100%,15rem); width:15rem; max-width:100%; }
+.form__consent{ margin:0; font-size:.88rem; color:var(--ink-soft); max-width:34rem; }
+.form__consent a{ text-decoration:underline; }
 .tile--vertical .tile__shot{ aspect-ratio:9/16; }
 .tile h3{ margin:.9rem 0 .25rem; }
 .tile__meta{ font-family:var(--mono); font-size:.76rem; color:rgba(244,245,242,.55); margin:0; }
@@ -434,7 +435,7 @@ footer{
     </div>
 
     <div class="work__row">
-      <button class="tile tile--wide" data-video="assets/work/golden-touch-1k.mp4" data-title="Golden Touch: 1K followers">
+      <button class="tile tile--wide" data-video="assets/work/golden-touch-1k.mp4" data-title="Golden Touch: 1K followers" aria-label="Play video: Golden Touch, brand promotion and milestone celebration">
         <span class="tile__shot" style="background-image:url('assets/work/golden-touch-1k-poster.jpg')">
           <span class="tile__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span>
           <span class="tile__time">1:14</span>
@@ -442,7 +443,7 @@ footer{
         <h3>Golden Touch</h3>
         <p class="tile__meta">Brand promotion &middot; Milestone celebration &middot; 2026</p>
       </button>
-      <button class="tile tile--vertical" data-video="assets/work/elijah-cuts.mp4" data-vertical="1" data-title="Elijah Cuts">
+      <button class="tile tile--vertical" data-video="assets/work/elijah-cuts.mp4" data-vertical="1" data-title="Elijah Cuts" aria-label="Play video: Elijah Cuts, brand film">
         <span class="tile__shot" style="background-image:url('assets/work/elijah-cuts-poster.jpg')">
           <span class="tile__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span>
           <span class="tile__time">1:03</span>
@@ -624,6 +625,7 @@ footer{
           <label for="msg">What are you making, and who's it for?</label>
           <textarea id="msg" name="message" required></textarea>
         </div>
+        <p class="form__consent">By sending this, you agree that Vevori Media LLC may use what you enter to reply to you. See our <a href="privacy.html">Privacy Policy</a>.</p>
         <div><button class="btn" type="submit">Send inquiry</button></div>
         <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
