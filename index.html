@@ -282,6 +282,8 @@ p{ margin:0 0 1em; max-width:62ch; }
 .about__photo img{ width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; background:var(--stage-deep); }
 .about__photo figcaption{ margin-top:.7rem; font-size:.88rem; color:var(--ink-soft); }
 .about__photo figcaption span{ display:block; font-family:var(--mono); font-size:.78rem; color:var(--ink-faint); margin-top:.15rem; }
+.about__intro{ margin-top:2rem; width:13rem; max-width:100%; }
+.about__intro .tile__meta{ color:var(--ink-faint); }
 @media (min-width:820px){ .about{ grid-template-columns:20rem minmax(0,1fr); } }
 .quote{ margin:2.5rem 0 0; padding-left:1.25rem; border-left:2px solid var(--ink); font-size:1.15rem; font-family:var(--display); font-weight:400; line-height:1.45; }
 .quote cite{ display:block; margin-top:.6rem; font-size:.88rem; font-style:normal; color:var(--ink-faint); }
@@ -577,6 +579,14 @@ footer{
       <p style="margin-top:1.5rem">Vevori Media is a video production company based in Portland, Oregon, founded by Collin Butrlakorn. It started with one person and a camera, and it is growing into a small team.</p><!-- [[COPY]] -->
       <p>However many people are on a given job, you have one point of contact from the first email through the final file. You deal with the same people from start to finish, instead of a rotating cast.</p>
       <p>We're based in Portland and work across the Pacific Northwest, and we travel for the right project.</p>
+      <button class="tile tile--vertical about__intro" type="button" data-video="assets/vevori-intro.mp4" data-vertical="1" data-title="Meet Vevori Media" aria-label="Play video: Meet Vevori Media, a 29 second introduction">
+        <span class="tile__shot" style="background-image:url('assets/vevori-intro-poster.jpg')">
+          <span class="tile__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg></span>
+          <span class="tile__time">0:29</span>
+        </span>
+        <h3>Meet Vevori</h3>
+        <p class="tile__meta">A quick introduction</p>
+      </button>
     </div>
   </div>
 </section>
