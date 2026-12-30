@@ -41,7 +41,9 @@
 <meta name="twitter:description" content="Monthly social content, real estate video, brand and corporate films, and advertising.">
 <meta name="twitter:image" content="https://vevorimedia.com/assets/og.jpg">
 <meta name="theme-color" content="#c9ccc5">
-<link rel="icon" href="logos/favicon.png"><!-- [[MEDIA]] 512x512 crop of the logo mark, not the full wordmark -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="logos/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="logos/apple-touch-icon.png"><!-- [[MEDIA]] 512x512 crop of the logo mark, not the full wordmark -->
 
 <script type="application/ld+json">
 {
@@ -186,7 +188,7 @@ p{ margin:0 0 1em; max-width:62ch; }
 .hero__video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#0a0c0b; }
 .hero__frame.has-video .hero__mark{ display:none; }
 .hero__video[hidden],.hero__reelbtn[hidden]{ display:none; }
-.hero__reelbtn{ position:absolute; z-index:2; top:clamp(1rem,2.5vw,1.75rem); right:clamp(1rem,2.5vw,1.75rem); }
+.hero__reelbtn{ background:rgba(10,12,11,.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); position:absolute; z-index:2; top:clamp(1rem,2.5vw,1.75rem); right:clamp(1rem,2.5vw,1.75rem); }
 .hero__mark{ position:absolute; z-index:1; top:clamp(1.25rem,4vw,3rem); right:clamp(1.25rem,5vw,4rem); height:clamp(7rem,30vw,17rem); width:auto; }
 .hero__veil{ position:absolute; inset:0; background:linear-gradient(to top,rgba(10,12,11,.92) 0%,rgba(10,12,11,.45) 45%,rgba(10,12,11,.08) 78%); }
 .hero__plate{
@@ -384,7 +386,7 @@ footer{
        to /assets and set it as the background of .hero__frame (or add a <video> element inside it). -->
   <div class="hero__frame">
     <img class="hero__mark" src="logos/vevori-mark-white.png" alt="">
-    <video class="hero__video" id="reel" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="assets/hero-poster.jpg" hidden></video>
+    <video class="hero__video" id="reel" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" hidden></video>
     <button class="btn btn--onDark hero__reelbtn" id="reelBtn" type="button" data-video="assets/vevori-reel.mp4" data-vertical="1" data-title="Vevori Media reel" aria-label="Play video: Vevori Media showcase reel, 32 seconds" hidden>&#9654; Watch the full reel</button>
     <div class="hero__veil"></div>
     <div class="hero__plate">
