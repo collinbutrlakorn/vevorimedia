@@ -183,8 +183,12 @@ p{ margin:0 0 1em; max-width:62ch; }
   background:#0a0c0b center/cover no-repeat;
   border:1px solid rgba(21,24,26,.35);
 }
+.hero__video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#0a0c0b; }
+.hero__frame.has-video .hero__mark{ display:none; }
+.hero__video[hidden],.hero__reelbtn[hidden]{ display:none; }
+.hero__reelbtn{ position:absolute; z-index:2; top:clamp(1rem,2.5vw,1.75rem); right:clamp(1rem,2.5vw,1.75rem); }
 .hero__mark{ position:absolute; z-index:1; top:clamp(1.25rem,4vw,3rem); right:clamp(1.25rem,5vw,4rem); height:clamp(7rem,30vw,17rem); width:auto; }
-.hero__veil{ position:absolute; inset:0; background:linear-gradient(to top,rgba(10,12,11,.9) 0%,rgba(10,12,11,.3) 48%,rgba(10,12,11,.05) 78%); }
+.hero__veil{ position:absolute; inset:0; background:linear-gradient(to top,rgba(10,12,11,.92) 0%,rgba(10,12,11,.45) 45%,rgba(10,12,11,.08) 78%); }
 .hero__plate{
   position:absolute; left:0; right:0; bottom:0;
   padding:clamp(1.25rem,3vw,2.5rem);
@@ -380,8 +384,8 @@ footer{
        to /assets and set it as the background of .hero__frame (or add a <video> element inside it). -->
   <div class="hero__frame">
     <img class="hero__mark" src="logos/vevori-mark-white.png" alt="">
-    <!-- Optional looping video: add assets/hero-loop.mp4, then restore
-         <video id="reel" autoplay muted loop playsinline><source src="assets/hero-loop.mp4" type="video/mp4"></video> -->
+    <video class="hero__video" id="reel" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="assets/hero-poster.jpg" hidden></video>
+    <button class="btn btn--onDark hero__reelbtn" id="reelBtn" type="button" data-video="assets/vevori-reel.mp4" data-vertical="1" data-title="Vevori Media reel" aria-label="Play video: Vevori Media showcase reel, 32 seconds" hidden>&#9654; Watch the full reel</button>
     <div class="hero__veil"></div>
     <div class="hero__plate">
       <h1>Video that has a job to do</h1><!-- [[COPY]] -->
@@ -734,11 +738,23 @@ footer{
   window.addEventListener("load", function(){ placeTicks(); onScroll(); });
   placeTicks(); onScroll();
 
-  /* ---- respect reduced motion on the hero loop ---- */
+  /* ---- hero loop: vertical cut on narrow screens, widescreen cut otherwise; still poster if reduced motion ---- */
   var reel = document.getElementById("reel");
-  if(reel && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    reel.removeAttribute("autoplay");
-    reel.pause();
+  var reelBtn = document.getElementById("reelBtn");
+  if(reel){
+    var narrow = window.matchMedia("(max-width:760px)").matches;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var conn = navigator.connection || {};
+    var saver = conn.saveData === true;
+    reel.poster = narrow ? "assets/hero-poster-m.jpg" : "assets/hero-poster.jpg";
+    reel.hidden = false;
+    reel.parentNode.classList.add("has-video");
+    if(!still && !saver){
+      reel.src = narrow ? "assets/hero-loop-m.mp4" : "assets/hero-loop.mp4";
+      var pp = reel.play();
+      if(pp && pp.catch){ pp.catch(function(){}); }
+    }
+    if(reelBtn) reelBtn.hidden = false;
   }
 
   /* ---- mobile menu ---- */
@@ -798,6 +814,13 @@ footer{
     stage.innerHTML = "";
     document.body.style.overflow = "";
     if(opener) opener.focus();
+  }
+
+  if(reelBtn){
+    reelBtn.addEventListener("click", function(){
+      opener = reelBtn;
+      openVideo(reelBtn.dataset.video, reelBtn.dataset.title, reelBtn.dataset.vertical);
+    });
   }
 
   document.querySelectorAll("button.tile").forEach(function(t){
